@@ -60,7 +60,7 @@ export default function OrdersManager({ initial }: { initial: Order[] }) {
           </button>
         ))}
       </div>
-
+          
       <div className="mt-3 flex flex-col gap-3 sm:flex-row">
         <label className="flex flex-1 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-gray-500 focus-within:border-[#5FE0BC]">
           <IconSearch size={18} />
@@ -89,8 +89,8 @@ export default function OrdersManager({ initial }: { initial: Order[] }) {
       ) : (
         <>
           <div className="mt-4 hidden overflow-x-auto rounded-xl border border-gray-100 bg-white shadow-sm md:block">
-            <table className="w-full min-w-[680px] text-left text-sm">
-              <thead>
+            <table className="w-full min-w-170 text-left text-sm">
+              <thead>     
                 <tr className="border-b border-gray-100 text-xs text-gray-400">
                   <th className="px-4 py-3 font-medium">Order</th>
                   <th className="px-4 py-3 font-medium">Customer</th>
