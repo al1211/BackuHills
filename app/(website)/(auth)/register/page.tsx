@@ -103,7 +103,7 @@ export default function RegisterPage() {
     try {
       const res = await register({ name: form.name.trim(), email: form.email.trim(), phone: form.phone, password: form.password });
       if (res.ok) {
-        router.push("/account/login");
+        router.push("/login");
         return;
       }
       if (res.field) {
