@@ -42,7 +42,9 @@ export default function LeatherBagScroll() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     // Premium dark espresso background
-    const bgColor = "#241b16";
+   const isMobile = window.innerWidth <= 768;
+
+  const bgColor = isMobile ? "#0d0d0f" : "#241b16";
 
     ctx.clearRect(0, 0, width, height);
 
@@ -176,7 +178,7 @@ export default function LeatherBagScroll() {
     return (
         <section
     ref={sectionRef}
-    className="relative h-screen min-h-125 w-full overflow-hidden bg-[#241b16]"
+    className="relative h-screen min-h-125 w-full overflow-hidden bg-[#0d0d0f] md:bg-[#241b16]"
 >
     <canvas
         ref={canvasRef}
