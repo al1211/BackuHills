@@ -120,7 +120,7 @@ const submit = async (e: React.FormEvent<HTMLFormElement>) => {
       // Storage unavailable ho toh login continue rahega.
     }
 
-    router.push("/dashboard");
+    router.push("admin/dashboard");
   } catch (error) {
     setFormError(
       error instanceof Error

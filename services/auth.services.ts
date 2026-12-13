@@ -41,7 +41,11 @@ export const loginCustomer = async (
       {email,password}
     );
 
-    return response.data.data;
+    const data= response.data.data;
+     if (data.user.role !== "customer") {
+      throw new Error("Please use the correct login portal.");
+    }
+    return data;
   } catch (error) {
     const message =
       error instanceof Error
