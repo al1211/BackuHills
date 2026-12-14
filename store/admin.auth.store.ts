@@ -1,15 +1,29 @@
-
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { AdminUser } from "@/lib/auth/admin-auth";
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: "admin";
+  isActive: boolean;
+  emailVerifiedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
 
 interface AdminAuthState {
   admin: AdminUser | null;
   accessToken: string | null;
   isAuthenticated: boolean;
+  _hasHydrated: boolean;
 
+
+   
   setAdminAuth: (admin: AdminUser, accessToken: string) => void;
   clearAdminAuth: () => void;
+   setHasHydrated: (state: boolean) => void;
 }
 
 export const useAdminAuthStore = create<AdminAuthState>()(
@@ -18,6 +32,7 @@ export const useAdminAuthStore = create<AdminAuthState>()(
       admin: null,
       accessToken: null,
       isAuthenticated: false,
+        _hasHydrated: false,
 
       setAdminAuth: (admin, accessToken) =>
         set({
@@ -31,6 +46,10 @@ export const useAdminAuthStore = create<AdminAuthState>()(
           admin: null,
           accessToken: null,
           isAuthenticated: false,
+        }),
+        setHasHydrated: (state) =>
+        set({
+          _hasHydrated: state,
         }),
     }),
     {

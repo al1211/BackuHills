@@ -48,7 +48,7 @@ export default function AboutUsPage() {
 
           {/* Image Showcase Box */}
           <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#141418] p-2 shadow-2xl">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-900">
+            <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-neutral-900">
               <img
                 src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=1000&auto=format&fit=crop"
                 alt="Backum Hills Leather Craftsmanship"

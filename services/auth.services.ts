@@ -186,3 +186,30 @@ export const logoutAllDevices = async (accessToken: string) => {
     throw new Error(message);
   }
 };
+
+export interface RefreshSessionResponse {
+  user: Customer;
+  accessToken: string;
+}
+
+export const refreshCustomerSession =
+  async (): Promise<RefreshSessionResponse> => {
+    try {
+      const response = await apiClient.post("/auth/refresh");
+
+      return response.data.data;
+    } catch (error) {
+      const message =
+        (
+          error as {
+            response?: {
+              data?: {
+                message?: string;
+              };
+            };
+          }
+        ).response?.data?.message || "Session refresh failed.";
+
+      throw new Error(message);
+    }
+  };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAdminAuthStore } from "@/store/admin.auth.store";
 
@@ -12,18 +12,14 @@ export default function AdminAuthGuard({
   const router = useRouter();
 
   const admin = useAdminAuthStore((state) => state.admin);
+
   const accessToken = useAdminAuthStore(
     (state) => state.accessToken
   );
-  const clearAdminAuth = useAdminAuthStore(
-    (state) => state.clearAdminAuth
+
+  const hydrated = useAdminAuthStore(
+    (state) => state._hasHydrated
   );
-
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
 
   const isValidAdmin =
     !!accessToken &&
@@ -32,18 +28,10 @@ export default function AdminAuthGuard({
     admin.isActive;
 
   useEffect(() => {
-    if (!hydrated) return;
-
-    if (!isValidAdmin) {
-      clearAdminAuth();
-      router.replace("/login");
+    if (hydrated && !isValidAdmin) {
+      router.replace("/admin/login");
     }
-  }, [
-    hydrated,
-    isValidAdmin,
-    clearAdminAuth,
-    router,
-  ]);
+  }, [hydrated, isValidAdmin, router]);
 
   if (!hydrated || !isValidAdmin) {
     return (

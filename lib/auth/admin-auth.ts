@@ -1,32 +1,22 @@
 import apiClient from "@/lib/api/client";
-
-export interface AdminUser {
-  id: string;
-  name: string;
-  email: string;
-  phone: string | null;
-  role: string;
-  isActive: boolean;
-  emailVerifiedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface AdminLoginResponse {
-  user: AdminUser;
-  accessToken: string;
-}
+import {
+  AdminUser,
+  useAdminAuthStore,
+} from "@/store/admin.auth.store";
 
 interface LoginResponse {
   success: boolean;
   message: string;
-  data: AdminLoginResponse;
+  data: {
+    user: AdminUser;
+    accessToken: string;
+  };
 }
 
 export const adminLogin = async (
   email: string,
   password: string
-): Promise<AdminLoginResponse> => {
+) => {
   try {
     const response = await apiClient.post<LoginResponse>(
       "/auth/login",
@@ -38,7 +28,6 @@ export const adminLogin = async (
 
     const { user, accessToken } = response.data.data;
 
-    // Customer ko admin panel mein login nahi karne dena.
     if (user.role !== "admin") {
       throw new Error("You are not authorized as an admin.");
     }
@@ -47,9 +36,21 @@ export const adminLogin = async (
       throw new Error("Your admin account is inactive.");
     }
 
-    return { user, accessToken };
+    // Save admin session
+    useAdminAuthStore.getState().setAdminAuth(
+      user,
+      accessToken
+    );
+
+    return {
+      user,
+      accessToken,
+    };
   } catch (error) {
-    if (error instanceof Error && error.message.startsWith("You are not")) {
+    if (
+      error instanceof Error &&
+      error.message.startsWith("You are not")
+    ) {
       throw error;
     }
 

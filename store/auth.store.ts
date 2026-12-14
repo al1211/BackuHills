@@ -1,13 +1,13 @@
-import apiClient from "@/lib/api/client";
+
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-interface Customer {
+ export interface Customer {
   id: string;
   name: string;
   email: string;
-  phone: string;
-  role: string;
+  phone: string | null;
+  role: "customer";
   isActive: boolean;
   emailVerifiedAt: string | null;
   createdAt: string;
@@ -51,67 +51,9 @@ export const useAuthStore = create<AuthState>()(
 );
 
 
-export const changeCustomerPassword = async (
-  currentPassword: string,
-  newPassword: string,
-  accessToken: string
-) => {
-  try {
-    const response = await apiClient.patch(
-      "/profile/change-password",
-      {
-        currentPassword,
-        newPassword,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
 
-    return response.data;
-  } catch (error) {
-    const message =
-      (
-        error as {
-          response?: {
-            data?: {
-              message?: string;
-            };
-          };
-        }
-      ).response?.data?.message || "Password change nahi ho paya.";
 
-    throw new Error(message);
-  }
-};
 
-export interface RefreshSessionResponse {
-  user: Customer;
-  accessToken: string;
-}
 
-export const refreshCustomerSession =
-  async (): Promise<RefreshSessionResponse> => {
-    try {
-      const response = await apiClient.post("/auth/refresh");
-
-      return response.data.data;
-    } catch (error) {
-      const message =
-        (
-          error as {
-            response?: {
-              data?: {
-                message?: string;
-              };
-            };
-          }
-        ).response?.data?.message || "Session refresh failed.";
-
-      throw new Error(message);
-    }
-};
 
 

@@ -1,5 +1,7 @@
 import axios from "axios";
 
+import { setupAuthInterceptors } from "@/lib/interceptors/auth.interceptors";
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 console.log("API_BASE_URL:", API_BASE_URL);
 
@@ -15,5 +17,8 @@ const apiClient = axios.create({
   withCredentials: true,
   timeout: 15000,
 });
+
+  setupAuthInterceptors(apiClient);
+
 
 export default apiClient;

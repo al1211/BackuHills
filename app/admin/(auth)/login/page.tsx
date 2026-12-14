@@ -53,7 +53,6 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
 
-  const setAdminAuth = useAdminAuthStore((state) => state.setAdminAuth);
 
   // Pichli baar yaad rakha hua email bhar do, aur sahi box par cursor rakho
   useEffect(() => {
@@ -106,8 +105,6 @@ const submit = async (e: React.FormEvent<HTMLFormElement>) => {
       form.password
     );
 
-    // Admin details aur token Zustand store mein save karo.
-    setAdminAuth(user, accessToken);
 
     // Sirf email remember karna hai, password nahi.
     try {
@@ -120,7 +117,7 @@ const submit = async (e: React.FormEvent<HTMLFormElement>) => {
       // Storage unavailable ho toh login continue rahega.
     }
 
-    router.push("/admin/dashboard");
+    router.replace("/admin");
   } catch (error) {
     setFormError(
       error instanceof Error
