@@ -14,7 +14,7 @@ import {
 import { useMobileNav } from "./MobileNavBar";
 
 const MENU = [
-  { label: "Dashboard", href: "/admin/dashboard", icon: IconHome },
+  { label: "Dashboard", href: "/admin", icon: IconHome },
   { label: "Analytics", href: "/admin/analytics", icon: IconChartPie },
   { label: "Products", href: "/admin/products", icon: IconBox },
   { label: "Categories", href: "/admin/categories", icon: IconCategory },
