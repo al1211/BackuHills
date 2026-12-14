@@ -19,11 +19,9 @@ interface AdminAuthState {
   isAuthenticated: boolean;
   _hasHydrated: boolean;
 
-
-   
   setAdminAuth: (admin: AdminUser, accessToken: string) => void;
   clearAdminAuth: () => void;
-   setHasHydrated: (state: boolean) => void;
+  setHasHydrated: (state: boolean) => void;
 }
 
 export const useAdminAuthStore = create<AdminAuthState>()(
@@ -32,7 +30,7 @@ export const useAdminAuthStore = create<AdminAuthState>()(
       admin: null,
       accessToken: null,
       isAuthenticated: false,
-        _hasHydrated: false,
+      _hasHydrated: false,
 
       setAdminAuth: (admin, accessToken) =>
         set({
@@ -47,13 +45,18 @@ export const useAdminAuthStore = create<AdminAuthState>()(
           accessToken: null,
           isAuthenticated: false,
         }),
-        setHasHydrated: (state) =>
+
+      setHasHydrated: (state) =>
         set({
           _hasHydrated: state,
         }),
     }),
     {
       name: "backum-hills-admin-auth",
+
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );
