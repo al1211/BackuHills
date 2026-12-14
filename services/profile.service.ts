@@ -5,7 +5,7 @@ export interface CustomerProfile {
   name: string;
   email: string;
   phone: string;
-  role: string;
+  role: "customer";
   isActive: boolean;
   emailVerifiedAt: string | null;
   createdAt: string;
