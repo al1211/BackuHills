@@ -29,7 +29,7 @@ const NAV_LINKS = [
   { name: 'About Us', href: '/about-us' },
   { name: 'Reviews', href: '/reviews' },
   { name: 'Contact', href: '/contact-us' },
-  { name: 'Admin', href: '/admin/login' }
+  { name: 'Admin', href: '/admin' }
 ];
 
 // lucide-react no longer ships brand icons, so Instagram is an inline SVG

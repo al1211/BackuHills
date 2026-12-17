@@ -61,7 +61,7 @@ const SideBar = () => {
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-5">
           <div className="flex items-center gap-2.5">
             <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#5FE0BC] text-lg font-extrabold text-gray-900">B</div>
-            <span className="font-bold leading-tight text-gray-900">Backum<br />Hills</span>
+            <span className="font-bold leading-tight text-gray-900">Backum Hills</span>
           </div>
           <button
             type="button" onClick={() => setOpen(false)} aria-label="Close menu"

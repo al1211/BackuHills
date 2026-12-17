@@ -13,6 +13,14 @@ interface LoginResponse {
   };
 }
 
+interface AdminProfileResponse {
+  success: boolean;
+  message: string;
+  data: {
+    user: AdminUser;
+  };
+}
+
 export const adminLogin = async (
   email: string,
   password: string
@@ -67,4 +75,22 @@ export const adminLogin = async (
 
     throw new Error(message);
   }
+};
+
+export const getAdminProfile = async (): Promise<AdminUser> => {
+  const response = await apiClient.get<AdminProfileResponse>(
+    "/auth/me"
+  );
+
+  const user = response.data.data.user;
+
+  if (user.role !== "admin") {
+    throw new Error("Unauthorized admin access.");
+  }
+
+  if (!user.isActive) {
+    throw new Error("Your admin account is inactive.");
+  }
+
+  return user;
 };
