@@ -80,7 +80,7 @@ export default function AdminProfilePage() {
       {/* Profile Hero */}
       <div className="mb-6 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
 
-        <div className="h-32 bg-gradient-to-r from-[#173F35] via-[#246B57] to-[#5FE0BC] sm:h-40" />
+        <div className="h-32 bg-linear-to-r from-[#173F35] via-[#246B57] to-[#5FE0BC] sm:h-40" />
 
         <div className="px-5 pb-6 sm:px-8">
 
@@ -173,7 +173,7 @@ export default function AdminProfilePage() {
                 </span>
               </div>
 
-              <p className="break-words text-sm font-semibold text-gray-800">
+              <p className="wrap-break-word text-sm font-semibold text-gray-800">
                 {admin.name}
               </p>
             </div>
