@@ -40,7 +40,7 @@ export const metadata: Metadata = {
       "Genuine leather belts, bags and travel essentials, handcrafted to last for years.",
     images: [
       {
-        url: "/og.jpg",
+        url: "/icon.png",
         width: 1200,
         height: 630,
         alt: "Backum Hills",

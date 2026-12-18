@@ -301,7 +301,7 @@ export default function AddressPage() {
 
                 {/* Loading */}
                 {loading && (
-                    <div className="flex min-h-[250px] items-center justify-center">
+                    <div className="flex min-h-62.5 items-center justify-center">
                         <Loader2 className="h-8 w-8 animate-spin text-[#98734e]" />
                     </div>
                 )}
