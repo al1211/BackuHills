@@ -45,7 +45,7 @@ export default function ProductSalesTable({ rows }: { rows: any[] }) {
         </button>
       </div>
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[520px] text-left text-sm">
+        <table className="w-full min-w-130 text-left text-sm">
           <thead>
             <tr className="border-b border-gray-100 text-xs text-gray-400">
               <th className="px-4 py-3 font-medium">Product</th>

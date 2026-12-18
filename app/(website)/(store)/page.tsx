@@ -35,7 +35,7 @@ export default function HomePage() {
   return (
     <main className="flex flex-col">
       <Hero onExploreProjects={() => router.push('/collections')} />
-        <LeatherBagScroll/>
+      <LeatherBagScroll/>
       <ServicesSection
         onSelectService={(service: ServiceItem) => goTo(service.href ?? '/collections')}
         />

@@ -3,7 +3,7 @@ const R = 15.9155; // circumference = 100, isliye value seedha % ban jaati hai
 
 export default function DonutChart({ title, items }: { title: string; items: { label: string; value: number; color: string }[] }) {
   const total = items.reduce((s, i) => s + i.value, 0) || 1;
-  let offset = 25; // 12 baje se shuru
+  let offset = 25; 
   return (
     <section className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
       <h2 className="text-lg font-bold text-gray-900">{title}</h2>

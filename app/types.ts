@@ -95,3 +95,40 @@ export type AdminAuthState = {
   accessToken: string | null;
   // baaki properties...
 };
+
+export interface Product {
+  _id: string;
+  name: string;
+  slug: string;
+  description: string;
+  price: number;
+  images: string[];
+  category: string;
+  inStock: boolean;
+}
+
+export interface ProductResponse {
+  success: boolean;
+  message: string;
+  data: {
+    products: Product[];
+    pagination?: {
+      page: number;
+      limit: number;
+      total: number;
+      totalPages: number;
+    };
+  };
+}
+
+export interface ProductQuery {
+  page?: number;
+  limit?: number;
+  sort?: string;
+  category?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  inStock?: boolean;
+}
+
+
