@@ -2,6 +2,8 @@
 
 import { useEffect, useState, FormEvent, ChangeEvent } from "react";
 import { useAuthStore } from "@/store/auth.store";
+import Link from "next/link";
+import { Home, MapPin } from "lucide-react";
 import {
   getCustomerProfile,
   updateCustomerProfile,
@@ -150,6 +152,72 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-[#faf9f6] px-4 py-10 sm:px-6 lg:px-8">
+
+      <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+  <div>
+    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#9b7954]">
+      My Account
+    </p>
+
+    <h1 className="text-3xl font-semibold tracking-tight text-[#25211d] sm:text-4xl">
+      Personal Information
+    </h1>
+
+    <p className="mt-3 text-sm text-gray-500">
+      Manage your personal details and account information.
+    </p>
+  </div>
+
+  <div className="flex flex-wrap gap-3">
+    <Link
+      href="/"
+      className="inline-flex items-center gap-2 rounded-lg border border-[#ded8cf] bg-white px-5 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+    >
+      <Home size={17} />
+      Home
+    </Link>
+
+    <Link
+      href="/profile/address"
+      className="inline-flex items-center gap-2 rounded-lg bg-[#29231d] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#493b2e]"
+    >
+      <MapPin size={17} />
+      Manage Addresses
+    </Link><div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+  <div>
+    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#9b7954]">
+      My Account
+    </p>
+
+    <h1 className="text-3xl font-semibold tracking-tight text-[#25211d] sm:text-4xl">
+      Personal Information
+    </h1>
+
+    <p className="mt-3 text-sm text-gray-500">
+      Manage your personal details and account information.
+    </p>
+  </div>
+
+  <div className="flex flex-wrap gap-3">
+    <Link
+      href="/"
+      className="inline-flex items-center gap-2 rounded-lg border border-[#ded8cf] bg-white px-5 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+    >
+      <Home size={17} />
+      Home
+    </Link>
+
+    <Link
+      href="/profile/address"
+      className="inline-flex items-center gap-2 rounded-lg bg-[#29231d] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#493b2e]"
+    >
+      <MapPin size={17} />
+      Manage Addresses
+    </Link>
+  </div>
+</div>
+  </div>
+</div>
       <div className="mx-auto max-w-4xl">
 
         {/* Header */}
