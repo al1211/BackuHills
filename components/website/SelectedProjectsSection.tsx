@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { ArrowRight, Star } from 'lucide-react';
 import { FEATURED_PRODUCTS, FEATURED_SECTION } from '../../data/content';
 import { ProductItem } from '@/app/types';
+import Link from 'next/link';
 
 interface FeaturedProductsProps {
   onSelectProduct: (product: ProductItem) => void;
@@ -67,10 +68,10 @@ export const FeaturedProductsSection: React.FC<FeaturedProductsProps> = ({
               : 0;
 
             return (
-              <button
+              <Link
                 key={product.id}
-                type="button"
-                onClick={() => onSelectProduct(product)}
+               href={`products/${product.id}`}
+                
                 className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#161619] text-left shadow-xl transition-colors duration-500 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a880]"
               >
                 {/* Image */}
@@ -140,7 +141,7 @@ export const FeaturedProductsSection: React.FC<FeaturedProductsProps> = ({
                     )}
                   </div>
                 </div>
-              </button>
+              </Link>
             );
           })}
         </div>

@@ -27,10 +27,8 @@ export default function HomePage() {
 
   // Pages that exist in this Next.js site stay here, everything else opens on the store
   const goTo = (href: string) => {
-    const isLocal = href === '/' || href.startsWith('/collections') || href.startsWith('/#');
-    if (isLocal) router.push(href);
-    else window.location.assign(`${STORE_URL}${href}`);
-  };
+  router.push(href);
+};
 
   return (
     <main className="flex flex-col">

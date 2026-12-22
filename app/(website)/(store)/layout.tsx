@@ -1,6 +1,8 @@
 import { Header } from '@/components/website/Header';
 import { Footer } from '@/components/website/Footer';
 import WhatsAppButton from '@/components/website/Whatsapp';
+import {CartDrawer} from '@/components/website/cart/CartDrawer';
+
 
 export default function StoreLayout({
   children,
@@ -18,6 +20,7 @@ export default function StoreLayout({
       <Footer />
 
       <WhatsAppButton />
+      <CartDrawer />
     </>
   );
 }

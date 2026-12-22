@@ -94,7 +94,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Casual and formal belts in genuine leather, available in six classic colours.',
     iconName: 'Belt',
-    href: '/collections/leather-belts',
+    href: '/store?category=leather-belts',
   },
   {
     id: 'leather-bags',
@@ -102,7 +102,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Handcrafted bags with solid stitching and room for everything you carry.',
     iconName: 'ShoppingBag',
-    href: '/collections/leather-bags',
+    href: '/store?category=leather-bags',
   },
   {
     id: 'travel-utility',
@@ -110,7 +110,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Durable leather pieces for trips, work and daily use.',
     iconName: 'Briefcase',
-    href: '/collections/travel-utility',
+    href: '/store?category=travel-utility',
   },
   {
     id: 'western-collection',
@@ -118,7 +118,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Tooled and engraved belts in veg-tanned buffalo leather with statement buckles.',
     iconName: 'Star',
-    href: '/collections/western-collection',
+    href: '/store?category=western-collection',
   },
   {
     id: 'gift-cards',
@@ -126,7 +126,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Not sure what to pick? Let them choose their own leather piece.',
     iconName: 'Gift',
-    href: '/pages/gift-cards',
+    href: '/gift-cards',
   },
   {
     id: 'size-and-care',
@@ -134,7 +134,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Measure your belt size and learn how to keep your leather looking good.',
     iconName: 'Ruler',
-    href: '/pages/size-guide',
+    href: '/size-guide',
   },
 ];
 

@@ -4,7 +4,7 @@
 import { MessageCircle } from "lucide-react";
 
 export default function WhatsAppButton() {
-  const phoneNumber = "91XXXXXXXXXX"; // Apna WhatsApp number daalo
+  const phoneNumber = "917524854640"; // Apna WhatsApp number daalo
   const message = "Hello! I want to know more about your products.";
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(

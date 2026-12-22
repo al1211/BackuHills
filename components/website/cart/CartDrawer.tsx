@@ -1,6 +1,6 @@
 'use client';
 
-// src/components/cart/CartDrawer.tsx
+// components/website/cart/CartDrawer.tsx
 // Side se nikalne wala cart. layout.tsx mein ek baar lagana hai.
 import React, { useRef } from 'react';
 import Image from 'next/image';
@@ -9,9 +9,14 @@ import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react
 import { useModal } from '@/hooks/useModal';
 import { CONTACT_INFO } from '@/data/content';
 import { STORE_URL, formatPrice } from '../../../app/(website)/(store)/lib/store';
-import { MAX_QTY, useCart } from './CartProvider';
+import { MAX_QTY, useCart, type CartLine } from './CartProvider';
 
 const FREE_SHIPPING_ABOVE = 550;
+
+// Cart ki line se is website ke product page ka link.
+// Purane saved carts mein store wala /products/... href ho sakta hai, tab productId (= slug) se banate hain.
+const getLineHref = (line: CartLine) =>
+  line.href.startsWith('/product/') ? line.href : `/product/${line.productId}`;
 
 export const CartDrawer: React.FC = () => {
   const { lines, count, subtotal, isOpen, close, setQty, remove, clear } = useCart();
@@ -132,12 +137,14 @@ export const CartDrawer: React.FC = () => {
 
                   <div className="flex min-w-0 flex-1 flex-col justify-between">
                     <div className="space-y-0.5">
-                      <a
-                        href={`${STORE_URL}${line.href}`}
+                      {/* Link dabate hi cart band ho jaye, warna naya page khulne par bhi cart khula rehta hai */}
+                      <Link
+                        href={getLineHref(line)}
+                        onClick={close}
                         className="line-clamp-2 text-sm font-medium leading-snug text-white transition-colors hover:text-[#c5a880]"
                       >
                         {line.title}
-                      </a>
+                      </Link>
                       {line.size && (
                         <p className="text-xs text-[#8e8e93]">Size: {line.size}</p>
                       )}

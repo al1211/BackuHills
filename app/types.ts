@@ -132,3 +132,39 @@ export interface ProductQuery {
 }
 
 
+
+
+
+
+
+
+
+
+// Store page, filters, quick view aur cart ke liye
+export interface StoreProduct {
+  id: string;
+  slug: string;
+  title: string;
+  collection: string; // collection slug se milna chahiye, jaise "leather-belts"
+  price: number;
+  compareAtPrice?: number; // kati hui purani price, isse discount badge banta hai
+  images: string[]; // pehli = main photo, doosri = hover par dikhne wali photo
+  color?: string; // is product ka colour
+  colors?: ProductColor[]; // colour ke dots
+  sizes?: string[]; // agar diya, to customer ko size chunna padega
+  inStock: boolean;
+  createdAt: string; // ISO date, "Date" sort ke liye
+  popularity: number; // zyada = zyada bikta hai, "Best selling" sort ke liye
+  description: string;
+  reviews: number;
+  href: string; // main store par path
+  variantId?: string; // Shopify variant id, "Checkout on store" ke liye
+
+  // ---- Product page ke liye (sab optional) ----
+  sku?: string; // jaise "HE87820"
+  productType?: string; // jaise "Leather Belts"
+  longDescription?: string[]; // lambi description, har item ek paragraph
+  highlights?: string[]; // chhote bullet points
+  stock?: number;
+  material?: string;
+}

@@ -123,3 +123,43 @@ const westernBelts: StoreProduct[] = [
 ];
 
 export const PRODUCTS_DATA: StoreProduct[] = [...casualBelts, ...westernBelts];
+
+const DEFAULT_HIGHLIGHTS = [
+  'Genuine leather',
+  'Handcrafted finish',
+  'Free shipping on orders above \u20B9550',
+];
+ 
+const withDefaults = (p: StoreProduct): StoreProduct => ({
+  productType: 'Leather Belts',
+  highlights: DEFAULT_HIGHLIGHTS,
+  longDescription: [p.description], // TODO: har product ki poori description yahan likhein
+  ...p,
+});
+
+export const PRODUCT_PAGE = {
+  tabs: {
+    description: 'Description',
+    shipping: 'Shipping & Delivery',
+    returns: 'Return Policies',
+  },
+  shipping: [
+    'Free shipping on orders above \u20B9550 anywhere in India.',
+    'TODO: delivery time likhein (jaise "Orders are delivered in 4 to 7 working days").',
+    'TODO: \u20B9550 se kam ke order par shipping charge likhein.',
+  ],
+  returns: [
+    'TODO: return aur refund ki policy likhein (kitne din, product ki condition, refund kaise milega).',
+  ],
+  // Material & Care ke neeche dikhne wali lines (sab products ke liye)
+  care: [
+    'Wipe gently with a soft, dry cloth.',
+    'Keep away from moisture, direct heat and strong sunlight.',
+    'Use a good leather conditioner now and then.',
+  ],
+  trustLines: [
+    'Genuine leather, handcrafted to last',
+    'Free shipping on orders above \u20B9550',
+    'Order and support on WhatsApp',
+  ],
+};

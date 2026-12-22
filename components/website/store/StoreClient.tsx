@@ -1,8 +1,6 @@
 'use client';
 
-// src/components/store/StoreClient.tsx
-// Store page ka dimaag: filter, sort, grid, cards, drawer aur quick view ko jodta hai.
-// Filters URL mein save hote hain (jaise /store?sort=price-asc&stock=in).
+
 import React, { useCallback, useMemo, useState, useTransition } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Search, X } from 'lucide-react';

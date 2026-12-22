@@ -1,12 +1,10 @@
 'use client';
 
-// src/components/store/ProductCard.tsx
-// Ek product ka card. Grid aur list, dono design isi mein hain.
 import React from 'react';
 import Image from 'next/image';
 import { Eye, Heart, Star } from 'lucide-react';
 import type { StoreProduct } from '@/app/types';
-import { STORE_URL, discountPercent, formatPrice } from '../../../app/(website)/(store)/lib/store';
+import {  discountPercent, formatPrice } from '../../../app/(website)/(store)/lib/store';
 
 interface ProductCardProps {
   product: StoreProduct;
@@ -30,7 +28,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const isList = view === 'list';
   const discount = discountPercent(product);
   const needsSize = Boolean(product.sizes && product.sizes.length > 0);
-  const productUrl = `${STORE_URL}${product.href}`;
+ const productUrl = `/product/${product.slug}`;
+
+
   const [mainImage, hoverImage] = product.images;
 
   const handleButton = () => {
@@ -218,7 +218,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 <li key={c.name}>
                   {c.href ? (
                     <a
-                      href={`${STORE_URL}${c.href}`}
+                      href={`${c.href}`}
                       title={c.name}
                       aria-label={c.name}
                       aria-current={isCurrent ? 'true' : undefined}
