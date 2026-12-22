@@ -28,7 +28,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const isList = view === 'list';
   const discount = discountPercent(product);
   const needsSize = Boolean(product.sizes && product.sizes.length > 0);
- const productUrl = `/product/${product.slug}`;
+ const productUrl = `/products/${product.slug}`;
 
 
   const [mainImage, hoverImage] = product.images;
@@ -52,8 +52,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div
         className={`relative overflow-hidden bg-[#1d1d21] ${
           isList
-            ? 'aspect-[4/5] sm:aspect-auto sm:min-h-[16rem] sm:w-56 sm:shrink-0 md:w-64'
-            : 'aspect-[4/5]'
+            ? 'aspect-4/5 sm:aspect-auto sm:min-h-64 sm:w-56 sm:shrink-0 md:w-64'
+            : 'aspect-4/5'
         }`}
       >
         {mainImage ? (

@@ -40,7 +40,7 @@ export default function HomePage() {
 
       <FeaturedProductsSection
         onSelectProduct={(product: ProductItem) => goTo(product.href)}
-        onExploreAll={() => router.push('/collections/leather-belts')}
+        onExploreAll={() => router.push('/store')}
       />
 
       <AboutSection onLearnMore={() => scrollToSection('process')} />

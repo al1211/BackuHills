@@ -5,7 +5,7 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { MessageCircle, Minus, Plus, ShoppingBag, ShoppingCart, Trash2, X } from 'lucide-react';
 import { useModal } from '@/hooks/useModal';
 import { CONTACT_INFO } from '@/data/content';
 import { STORE_URL, formatPrice } from '../../../app/(website)/(store)/lib/store';
@@ -38,9 +38,7 @@ export const CartDrawer: React.FC = () => {
     `Total: ${formatPrice(subtotal)}`,
   ].join('\n');
 
-  const whatsappHref = `https://wa.me/${CONTACT_INFO.whatsapp}?text=${encodeURIComponent(
-    whatsappMessage
-  )}`;
+  const whatsappHref = `/cart`
 
   // Store par seedha checkout tabhi jab har item ka variantId diya ho
   const canCheckoutOnStore = lines.length > 0 && lines.every((l) => l.variantId);
@@ -215,12 +213,11 @@ export const CartDrawer: React.FC = () => {
               <div className="space-y-3">
                 <a
                   href={whatsappHref}
-                  target="_blank"
+                  
                   rel="noreferrer"
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-[#f1ece1] py-3.5 text-sm font-medium text-[#111113] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a880] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0e0e10]"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Order on WhatsApp
+                ><ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                  Go to Cart
                 </a>
 
                 {canCheckoutOnStore && (

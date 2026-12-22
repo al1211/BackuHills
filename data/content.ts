@@ -224,9 +224,9 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
 // TODO: replace every placeholder below with the real details of the firm.
 
 export const CONTACT_INFO = {
-  phone: '+91 00000 00000', // shown on the page
-  whatsapp: '910000000000', // country code + number, digits only, no + or spaces
-  email: 'hello@backumhills.com', // TODO: real email
+  phone: '+91  7524854640', // shown on the page
+  whatsapp: '917524854640', // country code + number, digits only, no + or spaces
+  email: 'hind.tanners@gmail.com', // TODO: real email
   address: 'TODO: full business address, city, state, PIN', // optional, leave '' to hide
   instagram: 'https://instagram.com/backumhills',
   whatsappMessage: 'Hi Backum Hills, I would like help with an order.',
@@ -242,8 +242,6 @@ export const CONTACT_SECTION = {
   ctaNote: 'Opens WhatsApp with a ready message',
   imageAlt: 'Handcrafted genuine leather belt by Backum Hills',
 };
-// Paste into ../data/content.ts (replace the old PROCESS data)
-// Edit the descriptions so they match how your workshop really works.
 
 export const PROCESS_SECTION = {
   kicker: 'OUR PROCESS',
@@ -293,11 +291,6 @@ export const PROCESS_STEPS: ProcessStep[] = [
     iconName: 'PackageCheck',
   },
 ];
-// Paste into ../data/content.ts (replace the old TESTIMONIALS_DATA)
-//
-// IMPORTANT: replace every entry below with REAL reviews from your customers
-// (Google reviews, product page reviews, WhatsApp messages with permission).
-// Do not publish made-up reviews.
 
 export const TESTIMONIALS_SECTION = {
   kicker: 'CUSTOMER REVIEWS',
@@ -371,8 +364,8 @@ export const FOOTER_DATA = {
   helpLinks: [
     { label: 'About Us', href: '/about-us' },
     { label: 'Size Guide', href: 'size-guide' },
-    { label: 'Track Order', href: '/pages/track-order' },
-    { label: 'Leather Care', href: '/pages/product-care' },
+    { label: 'Track Order', href: '/track-order' },
+    { label: 'Leather Care', href: '/product-care' },
     { label: 'Contact Us', href: '/contact-us' },
   ],
 
